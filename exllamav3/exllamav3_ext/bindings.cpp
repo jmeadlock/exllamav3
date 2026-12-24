@@ -37,6 +37,7 @@
 #include "quant/exl3_devctx.cuh"
 #include "quant/exl3_moe.cuh"
 #include "quant/exl3_moe_coop.cuh"
+#include "quant/exl3_moe_coop_mix.cuh"
 
 #include "generator/strings.h"
 #include "generator/staging.h"
@@ -439,6 +440,7 @@ PYBIND11_MODULE(TORCH_EXTENSION_NAME, m)
           py::arg("x"), py::arg("token_sorted"), py::arg("seg_start"), py::arg("seg_count"),
           py::arg("out"), py::arg("cmax") = 0);
     m.def("exl3_moe_coop", &exl3_moe_coop, "exl3_moe_coop");
+    m.def("exl3_moe_coop_mix", &exl3_moe_coop_mix, "exl3_moe_coop_mix");
 
     m.def("bighead_attn", &bighead_attn, "bighead_attn");
     m.def("bighead_attn_paged", &bighead_attn_paged, "bighead_attn_paged");
