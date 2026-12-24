@@ -4,6 +4,8 @@
 
 This is an independent fork. It is not part of upstream ExLlamaV3 and has not been reviewed by its maintainers.
 
+For reading prompts, where thousands of rows arrive at once, see [moe_wide](moe_wide.md).
+
 ## Interface
 
 Experts are renumbered so that each width group is a contiguous id range. The nine pointer tables cover all experts in that order.
