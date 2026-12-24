@@ -36,7 +36,20 @@ Not tested: other GPUs, other models, other build flags, or the int8 (DP4A) path
 
 ## Speed
 
-In one restart each, with the same 16 prompts, an earlier build without the argument checks raised Kimi from 18.5 to 20.1 tok/s on prose and from 26.9 to 32.2 on code (medians, one user). For a single row the isolated kernel was slightly slower than separate calls. The version here has not been timed in serving.
+In one restart each, with the same 16 prompts, an earlier build without the argument checks raised Kimi from 18.5 to 20.1 tok/s on prose and from 26.9 to 32.2 on code (medians, one user). For a single row the isolated kernel was slightly slower than separate calls.
+
+The version here, with the argument checks, was timed the same way after one more restart: 21.4 tok/s on prose and 32.3 on code. The checks cost nothing we could see. It is the version we now run.
+
+## Answer quality
+
+Kimi answered the same 310 questions with this kernel on and with it off (one call per width group), with nothing else changed: temperature 0, thinking off, one restart each. Replies cut off at the 1,500-token limit count as wrong.
+
+| Questions | Kernel on | Kernel off |
+|---|---|---|
+| MMLU-Pro, 15 in each of 14 subjects | 174 of 210 | 172 of 210 |
+| GSM8K | 95 of 100 | 95 of 100 |
+
+No question went from right to wrong with the kernel on. Two went the other way, which is few enough to be chance. This does not cover long prompts, agent work or thinking mode, and the samples are too small to use as benchmark scores for the model.
 
 Background: https://al-engr.com/kimi-k31-pro-2bit-eight-sparks.html
 
